@@ -4,34 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#16a34a" />
-  <title>TRC Fretes - Cotação Instantânea</title>
+  <title>TRC Fretes RJ - Orçamento Rápido</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./saveiro.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #0f172a; color: #f8fafc; padding: 16px; display: flex; justify-content: center; }
-    .container { width: 100%; max-width: 480px; background: #1e293b; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-    .hero { position: relative; width: 100%; height: 180px; background: #020617; }
-    .hero img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
-    .hero-badge { position: absolute; bottom: 12px; left: 16px; background: rgba(15, 23, 42, 0.85); padding: 6px 12px; border-radius: 8px; border-left: 4px solid #22c55e; }
+    .container { width: 100%; max-width: 480px; background: #1e293b; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.45); }
+    .hero { position: relative; width: 100%; height: 165px; background: #020617; }
+    .hero img { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; }
+    .hero-badge { position: absolute; bottom: 12px; left: 16px; right: 16px; background: rgba(15, 23, 42, 0.88); padding: 8px 12px; border-radius: 10px; border-left: 4px solid #22c55e; }
     .hero-badge h1 { font-size: 1.15rem; font-weight: 700; color: #fff; }
-    .hero-badge p { font-size: 0.8rem; color: #cbd5e1; }
+    .hero-badge p { font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
     .content { padding: 20px; }
     .group { margin-bottom: 14px; }
     label { display: block; font-size: 0.82rem; font-weight: 600; color: #cbd5e1; margin-bottom: 5px; }
     input, select, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 0.95rem; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: #22c55e; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hint { font-size: 0.74rem; color: #94a3b8; margin-top: 4px; }
     .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
     .btn-calc { background: #22c55e; color: #052e16; margin-top: 6px; }
     .btn-calc:hover { background: #16a34a; color: #fff; }
+    .btn-calc:disabled { background: #475569; color: #cbd5e1; cursor: wait; }
+    .erro-box { display: none; margin-top: 12px; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; padding: 10px 12px; border-radius: 8px; font-size: 0.84rem; }
     .resultado { display: none; margin-top: 18px; background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
-    .valor-destaque { font-size: 1.8rem; font-weight: 800; color: #4ade80; text-align: center; margin: 6px 0; }
-    .aviso { font-size: 0.78rem; color: #94a3b8; line-height: 1.4; margin-bottom: 12px; background: #1e293b; padding: 10px; border-radius: 8px; }
-    .pix-box { background: #1e293b; padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; border: 1px dashed #475569; }
-    .pix-text { font-size: 0.82rem; color: #e2e8f0; word-break: break-all; }
+    .rota-info { font-size: 0.8rem; color: #94a3b8; text-align: center; margin-bottom: 4px; }
+    .valor-destaque { font-size: 2rem; font-weight: 800; color: #4ade80; text-align: center; margin: 4px 0 10px; }
+    .aviso { font-size: 0.8rem; color: #f8fafc; line-height: 1.45; margin-bottom: 14px; background: #1e293b; padding: 12px; border-radius: 8px; border-left: 4px solid #f59e0b; }
+    .pix-box { background: #1e293b; padding: 10px 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; border: 1px dashed #475569; }
+    .pix-text { font-size: 0.9rem; font-weight: 600; color: #f8fafc; letter-spacing: 0.5px; }
     .btn-copy { background: #334155; color: #fff; padding: 8px 12px; border-radius: 8px; border: none; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .btn-copy:hover { background: #475569; }
     .btn-whats { background: #25d366; color: #052e16; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-whats:hover { background: #1ebe5d; }
     .footer { text-align: center; font-size: 0.75rem; color: #64748b; padding: 12px; border-top: 1px solid #334155; }
   </style>
 </head>
@@ -41,7 +46,7 @@
       <img src="./saveiro.png" alt="VW Saveiro TRC Fretes" />
       <div class="hero-badge">
         <h1>TRC Fretes RJ</h1>
-        <p>Orçamento rápido • Pagamento via Pix ou Cartão</p>
+        <p>Somente transporte • Pagamento via Pix ou Cartão</p>
       </div>
     </div>
 
@@ -51,39 +56,23 @@
         <input type="text" id="nome" placeholder="Ex: Carlos Silva" />
       </div>
 
-      <div class="row">
-        <div class="group">
-          <label for="origem">Bairro de Retirada</label>
-          <input type="text" id="origem" placeholder="Ex: Engenho da Rainha" />
-        </div>
-        <div class="group">
-          <label for="destino">Bairro de Entrega</label>
-          <input type="text" id="destino" placeholder="Ex: Barra da Tijuca" />
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="group">
-          <label for="distancia">Distância aprox. (km)</label>
-          <input type="number" id="distancia" min="1" step="0.5" placeholder="Ex: 18" />
-        </div>
-        <div class="group">
-          <label for="dificuldade">Tipo / Complexidade</label>
-          <select id="dificuldade">
-            <option value="3">Simples (carga leve / fácil acesso)</option>
-            <option value="4">Moderado (trânsito / espera)</option>
-            <option value="5">Difícil (volume maior / zona restrita)</option>
-            <option value="6">Especial (urgência / alta complexidade)</option>
-          </select>
-        </div>
+      <div class="group">
+        <label for="origem">Endereço ou Bairro de Retirada</label>
+        <input type="text" id="origem" placeholder="Ex: Rua Agariba 79, Engenho da Rainha" />
+        <p class="hint">Informe rua e bairro (ou apenas o bairro) no Rio de Janeiro.</p>
       </div>
 
       <div class="group">
-        <label for="ajudantes">Precisa de Ajudante para Carga/Descarga?</label>
+        <label for="destino">Endereço ou Bairro de Entrega</label>
+        <input type="text" id="destino" placeholder="Ex: Engenho Novo" />
+      </div>
+
+      <div class="group">
+        <label for="ajudantes">Precisa de Ajudante? (O motorista não carrega peso)</label>
         <select id="ajudantes">
-          <option value="0">Não preciso (carga/descarga por minha conta)</option>
-          <option value="1">Sim, 1 ajudante (+ R$ 80,00)</option>
-          <option value="2">Sim, 2 ajudantes (+ R$ 160,00)</option>
+          <option value="0">Não preciso (eu mesmo carrego e descarrego)</option>
+          <option value="1">Sim, levar 1 ajudante (+ R$ 100,00)</option>
+          <option value="2">Sim, levar 2 ajudantes (+ R$ 200,00)</option>
         </select>
       </div>
 
@@ -92,20 +81,21 @@
         <textarea id="descricao" rows="2" placeholder="Ex: 1 geladeira, 1 fogão e 4 caixas"></textarea>
       </div>
 
-      <button class="btn btn-calc" onclick="calcularFrete()">CALCULAR VALOR DO FRETE</button>
+      <button id="btnCalcular" class="btn btn-calc" onclick="calcularFrete()">CALCULAR VALOR DO FRETE</button>
+      <div id="erroBox" class="erro-box"></div>
 
       <div id="resultado" class="resultado">
-        <p style="text-align:center; font-size:0.85rem; color:#94a3b8;">Valor estimado do serviço:</p>
+        <div class="rota-info" id="rotaInfo">Percurso operacional: -- km</div>
         <div class="valor-destaque" id="valorFinal">R$ 0,00</div>
         
         <div class="aviso">
-          <strong>Condições:</strong> Pagamento antecipado via Pix ou Cartão (não faturamos). O motorista realiza apenas o transporte; caso não contrate ajudante acima, a carga e descarga ficam por conta do cliente.
+          <strong>Importante:</strong> O motorista <strong>não carrega peso</strong>, faz exclusivamente o transporte no veículo. Se não contratar ajudante acima (R$ 100,00 cada), o cliente é responsável por embarcar e desembarcar a carga. Pagamento antecipado via Pix ou Cartão.
         </div>
 
-        <label>Chave Pix para confirmação (CNPJ):</label>
+        <label>Chave Pix CNPJ para reserva:</label>
         <div class="pix-box">
           <span class="pix-text" id="pixExibido"></span>
-          <button class="btn-copy" onclick="copiarPix()">Copiar Pix</button>
+          <button id="btnCopy" class="btn-copy" onclick="copiarPix()">Copiar Chave</button>
         </div>
 
         <button class="btn btn-whats" onclick="enviarWhatsApp()">ENVIAR PEDIDO NO WHATSAPP</button>
@@ -116,69 +106,151 @@
   </div>
 
   <script>
-    // ==========================================
-    // CONFIGURAÇÕES DO SEU NEGÓCIO (EDITE AQUI)
-    // ==========================================
     const CONFIG = {
-      whatsapp: "5521994460203",        // Seu número com 55 + DDD
-      chavePix: "COLE_SEU_CNPJ_AQUI",   // Coloque seu CNPJ ou Chave Aleatória PJ
-      precoCombustivel: 6.29,           // Preço médio do litro (R$)
-      consumoKmPorLitro: 6,             // Média da Saveiro carregada no urbano
-      valorPorAjudante: 80,             // Valor cobrado por cada ajudante
-      valorMinimoFrete: 80              // Piso mínimo para sair com o carro
+      whatsapp: "5521994460203",
+      chavePix: "37453675000104",
+      enderecoBase: "Rua Mário Ferreira, 131, Engenho da Rainha",
+      // Coordenadas exatas da base (Engenho da Rainha) como garantia caso o geocoder falhe
+      coordBaseFallback: { lat: -22.8617, lon: -43.2974 },
+      precoCombustivel: 6.59,
+      consumoKmPorLitro: 6,
+      fatorPadrao: 3,
+      valorPorAjudante: 100,
+      valorMinimoFrete: 80
     };
 
     document.getElementById("pixExibido").textContent = CONFIG.chavePix;
     let ultimoCalculo = null;
+    let coordBaseCache = null;
 
-    function calcularFrete() {
+    async function buscarCoordenadas(endereco) {
+      const consulta = encodeURIComponent(`${endereco}, Rio de Janeiro, RJ, Brasil`);
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${consulta}`;
+      const resp = await fetch(url, {
+        headers: { "Accept-Language": "pt-BR" }
+      });
+      const dados = await resp.json();
+      if (!dados || dados.length === 0) return null;
+      return {
+        lat: parseFloat(dados[0].lat),
+        lon: parseFloat(dados[0].lon)
+      };
+    }
+
+    async function obterCoordBase() {
+      if (coordBaseCache) return coordBaseCache;
+      const buscada = await buscarCoordenadas(CONFIG.enderecoBase);
+      coordBaseCache = buscada || CONFIG.coordBaseFallback;
+      return coordBaseCache;
+    }
+
+    // Calcula o trajeto completo: Base -> Retirada -> Entrega -> Base
+    async function calcularCircuitoCompleto(coordBase, coordOrigem, coordDestino) {
+      const pontos = `${coordBase.lon},${coordBase.lat};${coordOrigem.lon},${coordOrigem.lat};${coordDestino.lon},${coordDestino.lat};${coordBase.lon},${coordBase.lat}`;
+      const url = `https://router.project-osrm.org/route/v1/driving/${pontos}?overview=false`;
+      const resp = await fetch(url);
+      const dados = await resp.json();
+      if (dados.code !== "Ok" || !dados.routes || dados.routes.length === 0) return null;
+      return dados.routes[0].distance / 1000; // distância total do circuito em km
+    }
+
+    async function calcularFrete() {
       const nome = document.getElementById("nome").value.trim();
       const origem = document.getElementById("origem").value.trim();
       const destino = document.getElementById("destino").value.trim();
-      const dist = parseFloat(document.getElementById("distancia").value);
-      const fator = parseInt(document.getElementById("dificuldade").value);
       const qtdAjudantes = parseInt(document.getElementById("ajudantes").value);
       const descricao = document.getElementById("descricao").value.trim();
 
-      if (!nome || !origem || !destino || isNaN(dist) || dist <= 0) {
-        alert("Preencha seu nome, origem, destino e a distância aproximada em km.");
+      const btn = document.getElementById("btnCalcular");
+      const erroBox = document.getElementById("erroBox");
+      const resBox = document.getElementById("resultado");
+
+      erroBox.style.display = "none";
+      resBox.style.display = "none";
+
+      if (!nome || !origem || !destino) {
+        erroBox.textContent = "Por favor, preencha seu nome, o local de retirada e o local de entrega.";
+        erroBox.style.display = "block";
         return;
       }
 
-      // Sua fórmula: ((distância * 2) / 6) * combustível * fator
-      const custoBase = ((dist * 2) / CONFIG.consumoKmPorLitro) * CONFIG.precoCombustivel * fator;
-      const freteVeiculo = Math.max(custoBase, CONFIG.valorMinimoFrete);
-      const custoAjudantes = qtdAjudantes * CONFIG.valorPorAjudante;
-      const total = Math.ceil(freteVeiculo + custoAjudantes);
+      btn.disabled = true;
+      btn.textContent = "CALCULANDO ROTA...";
 
-      ultimoCalculo = { nome, origem, destino, dist, fator, qtdAjudantes, descricao, total };
+      try {
+        const coordBase = await obterCoordBase();
 
-      document.getElementById("valorFinal").textContent = total.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-      });
-      document.getElementById("resultado").style.display = "block";
+        const coordOrigem = await buscarCoordenadas(origem);
+        if (!coordOrigem) {
+          throw new Error("Não encontramos o endereço de retirada. Tente colocar o nome do bairro (ex: Engenho da Rainha).");
+        }
+
+        const coordDestino = await buscarCoordenadas(destino);
+        if (!coordDestino) {
+          throw new Error("Não encontramos o endereço de entrega. Tente colocar o nome do bairro (ex: Engenho Novo).");
+        }
+
+        const kmTotalCircuito = await calcularCircuitoCompleto(coordBase, coordOrigem, coordDestino);
+        if (!kmTotalCircuito) {
+          throw new Error("Não foi possível traçar a rota entre esses pontos.");
+        }
+
+        const kmArredondado = Math.max(1, Math.round(kmTotalCircuito * 10) / 10);
+
+        // Fórmula sobre o circuito total (Base -> Retirada -> Entrega -> Base)
+        const custoBase = (kmArredondado / CONFIG.consumoKmPorLitro) * CONFIG.precoCombustivel * CONFIG.fatorPadrao;
+        const freteVeiculo = Math.max(custoBase, CONFIG.valorMinimoFrete);
+        const custoAjudantes = qtdAjudantes * CONFIG.valorPorAjudante;
+        const total = Math.ceil(freteVeiculo + custoAjudantes);
+
+        ultimoCalculo = {
+          nome,
+          origem,
+          destino,
+          dist: kmArredondado,
+          qtdAjudantes,
+          descricao,
+          total
+        };
+
+        document.getElementById("rotaInfo").textContent = `Deslocamento total calculado: ~${kmArredondado} km`;
+        document.getElementById("valorFinal").textContent = total.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL"
+        });
+        resBox.style.display = "block";
+      } catch (err) {
+        erroBox.textContent = err.message || "Erro ao calcular rota. Verifique os endereços e tente novamente.";
+        erroBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "CALCULAR VALOR DO FRETE";
+      }
     }
 
     function copiarPix() {
       navigator.clipboard.writeText(CONFIG.chavePix);
-      alert("Chave Pix copiada!");
+      const btnCopy = document.getElementById("btnCopy");
+      btnCopy.textContent = "Copiado!";
+      setTimeout(() => { btnCopy.textContent = "Copiar Chave"; }, 2500);
     }
 
     function enviarWhatsApp() {
       if (!ultimoCalculo) return;
       const { nome, origem, destino, dist, qtdAjudantes, descricao, total } = ultimoCalculo;
-      const textoAjudante = qtdAjudantes === 0 ? "Sem ajudante (cliente carrega)" : `${qtdAjudantes} ajudante(s)`;
+      const textoAjudante = qtdAjudantes === 0
+        ? "Sem ajudante (cliente embarca e desembarca a carga)"
+        : `${qtdAjudantes} ajudante(s) (+ R$ ${qtdAjudantes * 100},00)`;
 
       const msg = `*SOLICITAÇÃO DE FRETE - TRC*\n\n` +
         `*Cliente:* ${nome}\n` +
         `*Retirada:* ${origem}\n` +
         `*Entrega:* ${destino}\n` +
-        `*Distância:* ~${dist} km\n` +
+        `*Percurso Total (ida/volta base):* ~${dist} km\n` +
         `*Ajudantes:* ${textoAjudante}\n` +
         `*Carga:* ${descricao || "Não informada"}\n\n` +
-        `*Valor Estimado:* R$ ${total},00\n` +
-        `_Ciente do pagamento antecipado via Pix/Cartão._`;
+        `*Valor Total:* R$ ${total},00\n` +
+        `_Ciente: motorista apenas transporta (não carrega peso) e pagamento antecipado via Pix/Cartão._`;
 
       window.open(`https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(msg)}`, "_blank");
     }

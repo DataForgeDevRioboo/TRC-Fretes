@@ -12,8 +12,18 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #0f172a; color: #f8fafc; padding: 16px; display: flex; justify-content: center; }
     .container { width: 100%; max-width: 480px; background: #1e293b; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,.45); }
-    .hero { position: relative; width: 100%; height: 165px; background: #020617; }
-    .hero img { width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+    .hero {
+  width: 100%;
+  background: #ffffff;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  opacity: 1;
+}
     .hero-badge { position: absolute; bottom: 12px; left: 16px; right: 16px; background: rgba(15,23,42,.88); padding: 8px 12px; border-radius: 10px; border-left: 4px solid #22c55e; }
     .hero-badge h1 { font-size: 1.15rem; color: #fff; }
     .hero-badge p { font-size: .8rem; color: #cbd5e1; margin-top: 2px; }
@@ -41,9 +51,9 @@
 <body>
   <main class="container">
     <div class="hero">
-      <img src="./saveiro.png" alt="VW Saveiro TRC Fretes" />
+      <img src="./saveiro.png" alt="VW Saveiro Thiago Faz Frete" />
       <div class="hero-badge">
-        <h1>TRC Fretes RJ</h1>
+        <h1>Thiago Faz Frete • Rio de Janeiro - RJ</h1>
         <p>Somente transporte • Pagamento via Pix ou Cartão</p>
       </div>
     </div>

@@ -46,7 +46,7 @@
       <img src="./saveiro.png" alt="VW Saveiro TRC Fretes" />
       <div class="hero-badge">
         <h1>TRC Fretes RJ</h1>
-        <p>Somente transporte • Pagamento via Pix ou Cartão</p>
+        <p>Somente transporte • Pagamento via Pix </p>
       </div>
     </div>
 
@@ -80,6 +80,28 @@
         <label for="descricao">O que será transportado?</label>
         <textarea id="descricao" rows="2" placeholder="Ex: 1 geladeira, 1 fogão e 4 caixas"></textarea>
       </div>
+      <div class="group">
+  <label for="quantidade">Quantidade de itens</label>
+  <input
+    type="number"
+    id="quantidade"
+    min="1"
+    step="1"
+    placeholder="Ex.: 2"
+  />
+  <p class="hint">
+    Para 3 ou mais itens, solicite avaliação pelo WhatsApp.
+  </p>
+</div>
+      <div id="erroBox" class="erro-box" role="alert"></div>
+      <button
+  id="btnWhatsAvaliar"
+  class="btn btn-whats"
+  type="button"
+  style="display:none; margin-top:12px;"
+>
+  SOLICITAR AVALIAÇÃO PELO WHATSAPP
+</button>
 
       <button id="btnCalcular" class="btn btn-calc" onclick="calcularFrete()">CALCULAR VALOR DO FRETE</button>
       <div id="erroBox" class="erro-box"></div>

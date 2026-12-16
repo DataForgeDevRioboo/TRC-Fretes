@@ -4,639 +4,259 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#16a34a" />
-  <meta name="description" content="Thiago Faz Frete - Orçamento de frete no Rio de Janeiro." />
-  <title>Thiago Faz Frete - Orçamento Rápido</title>
+  <title>TRC Fretes RJ - Orçamento Rápido</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./capa-thiago-faz-frete.png" />
-
+  <link rel="icon" type="image/png" href="./saveiro.png" />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 16px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 480px;
-      background: #1e293b;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 25px rgba(0,0,0,.45);
-    }
-
-    .hero {
-      width: 100%;
-      background: #ffffff;
-      overflow: hidden;
-    }
-
-    .hero img {
-      display: block;
-      width: 100%;
-      height: 220px;
-      object-fit: contain;
-      object-position: center;
-    }
-
-    .hero-badge {
-      position: static;
-      background: #1e293b;
-      padding: 14px 16px;
-      border-bottom: 3px solid #22c55e;
-    }
-
-    .hero-badge h1 {
-      font-size: 1.15rem;
-      color: #fff;
-    }
-
-    .hero-badge p {
-      font-size: .8rem;
-      color: #cbd5e1;
-      margin-top: 4px;
-    }
-
-    .content {
-      padding: 20px;
-    }
-
-    .group {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: .82rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 5px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: #fff;
-      font-size: .95rem;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #22c55e;
-    }
-
-    .hint {
-      font-size: .74rem;
-      color: #94a3b8;
-      margin-top: 4px;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 14px;
-      border: 0;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .btn-calc {
-      background: #22c55e;
-      color: #052e16;
-      margin-top: 6px;
-    }
-
-    .btn-calc:disabled {
-      background: #475569;
-      color: #cbd5e1;
-      cursor: wait;
-    }
-
-    .erro-box {
-      display: none;
-      margin-top: 12px;
-      background: rgba(239,68,68,.15);
-      border: 1px solid #ef4444;
-      color: #fca5a5;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: .84rem;
-    }
-
-    .resultado {
-      display: none;
-      margin-top: 18px;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .rota-info {
-      font-size: .8rem;
-      color: #94a3b8;
-      text-align: center;
-      margin-bottom: 4px;
-      line-height: 1.5;
-    }
-
-    .valor-destaque {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #4ade80;
-      text-align: center;
-      margin: 4px 0 10px;
-    }
-
-    .aviso {
-      font-size: .8rem;
-      line-height: 1.45;
-      margin-bottom: 14px;
-      background: #1e293b;
-      padding: 12px;
-      border-radius: 8px;
-      border-left: 4px solid #f59e0b;
-    }
-
-    .pix-box {
-      background: #1e293b;
-      padding: 10px 12px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      border: 1px dashed #475569;
-    }
-
-    .pix-text {
-      font-size: .9rem;
-      font-weight: 600;
-      overflow-wrap: anywhere;
-    }
-
-    .btn-copy {
-      background: #334155;
-      color: #fff;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 0;
-      font-size: .8rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-whats {
-      background: #25d366;
-      color: #052e16;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: .75rem;
-      color: #64748b;
-      padding: 12px;
-      border-top: 1px solid #334155;
-    }
-
-    @media (max-width: 360px) {
-      body {
-        padding: 8px;
-      }
-
-      .hero img {
-        height: 190px;
-      }
-
-      .content {
-        padding: 14px;
-      }
-
-      .pix-box {
-        flex-wrap: wrap;
-      }
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 16px; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 480px; background: #1e293b; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.45); }
+    .hero { position: relative; width: 100%; height: 165px; background: #020617; }
+    .hero img { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; }
+    .hero-badge { position: absolute; bottom: 12px; left: 16px; right: 16px; background: rgba(15, 23, 42, 0.88); padding: 8px 12px; border-radius: 10px; border-left: 4px solid #22c55e; }
+    .hero-badge h1 { font-size: 1.15rem; font-weight: 700; color: #fff; }
+    .hero-badge p { font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
+    .content { padding: 20px; }
+    .group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: #cbd5e1; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 0.95rem; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #22c55e; }
+    .hint { font-size: 0.74rem; color: #94a3b8; margin-top: 4px; }
+    .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .btn-calc { background: #22c55e; color: #052e16; margin-top: 6px; }
+    .btn-calc:hover { background: #16a34a; color: #fff; }
+    .btn-calc:disabled { background: #475569; color: #cbd5e1; cursor: wait; }
+    .erro-box { display: none; margin-top: 12px; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; padding: 10px 12px; border-radius: 8px; font-size: 0.84rem; }
+    .resultado { display: none; margin-top: 18px; background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
+    .rota-info { font-size: 0.8rem; color: #94a3b8; text-align: center; margin-bottom: 4px; }
+    .valor-destaque { font-size: 2rem; font-weight: 800; color: #4ade80; text-align: center; margin: 4px 0 10px; }
+    .aviso { font-size: 0.8rem; color: #f8fafc; line-height: 1.45; margin-bottom: 14px; background: #1e293b; padding: 12px; border-radius: 8px; border-left: 4px solid #f59e0b; }
+    .pix-box { background: #1e293b; padding: 10px 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; border: 1px dashed #475569; }
+    .pix-text { font-size: 0.9rem; font-weight: 600; color: #f8fafc; letter-spacing: 0.5px; }
+    .btn-copy { background: #334155; color: #fff; padding: 8px 12px; border-radius: 8px; border: none; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .btn-copy:hover { background: #475569; }
+    .btn-whats { background: #25d366; color: #052e16; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-whats:hover { background: #1ebe5d; }
+    .footer { text-align: center; font-size: 0.75rem; color: #64748b; padding: 12px; border-top: 1px solid #334155; }
   </style>
 </head>
-
 <body>
-  <main class="container">
-
+  <div class="container">
     <div class="hero">
-      <img
-        src="./capa-thiago-faz-frete.png"
-        alt="Thiago Faz Frete - Serviço de transporte"
-      />
-
+      <img src="./saveiro.png" alt="VW Saveiro TRC Fretes" />
       <div class="hero-badge">
-        <h1>Thiago Faz Frete</h1>
-        <p>Transporte no Rio de Janeiro - RJ</p>
+        <h1>TRC Fretes RJ</h1>
+        <p>Somente transporte • Pagamento via Pix ou Cartão</p>
       </div>
     </div>
 
-    <section class="content">
-
+    <div class="content">
       <div class="group">
-        <label for="nome">Seu nome</label>
-        <input
-          type="text"
-          id="nome"
-          autocomplete="name"
-          placeholder="Ex.: Carlos Silva"
-        />
+        <label for="nome">Seu Nome</label>
+        <input type="text" id="nome" placeholder="Ex: Carlos Silva" />
       </div>
 
       <div class="group">
-        <label for="origem">Endereço de retirada</label>
-        <input
-          type="text"
-          id="origem"
-          placeholder="Rua, número e bairro"
-        />
-        <p class="hint">
-          Informe o endereço completo no Rio de Janeiro para melhorar a precisão da rota.
-        </p>
+        <label for="origem">Endereço ou Bairro de Retirada</label>
+        <input type="text" id="origem" placeholder="Ex: Rua Agariba 79, Engenho da Rainha" />
+        <p class="hint">Informe rua e bairro (ou apenas o bairro) no Rio de Janeiro.</p>
       </div>
 
       <div class="group">
-        <label for="destino">Endereço de entrega</label>
-        <input
-          type="text"
-          id="destino"
-          placeholder="Rua, número e bairro"
-        />
+        <label for="destino">Endereço ou Bairro de Entrega</label>
+        <input type="text" id="destino" placeholder="Ex: Engenho Novo" />
       </div>
 
       <div class="group">
-        <label for="ajudantes">Precisa de ajudante?</label>
+        <label for="ajudantes">Precisa de Ajudante? (O motorista não carrega peso)</label>
         <select id="ajudantes">
-          <option value="0">Não — eu mesmo carrego e descarrego</option>
-          <option value="1">Sim, 1 ajudante (+ R$ 100,00)</option>
-          <option value="2">Sim, 2 ajudantes (+ R$ 200,00)</option>
+          <option value="0">Não preciso (eu mesmo carrego e descarrego)</option>
+          <option value="1">Sim, levar 1 ajudante (+ R$ 100,00)</option>
+          <option value="2">Sim, levar 2 ajudantes (+ R$ 200,00)</option>
         </select>
       </div>
 
       <div class="group">
         <label for="descricao">O que será transportado?</label>
-        <textarea
-          id="descricao"
-          rows="2"
-          placeholder="Ex.: 1 geladeira, 1 fogão e 4 caixas"
-        ></textarea>
+        <textarea id="descricao" rows="2" placeholder="Ex: 1 geladeira, 1 fogão e 4 caixas"></textarea>
       </div>
 
-      <button id="btnCalcular" class="btn btn-calc" type="button">
-        CALCULAR VALOR DO FRETE
-      </button>
+      <button id="btnCalcular" class="btn btn-calc" onclick="calcularFrete()">CALCULAR VALOR DO FRETE</button>
+      <div id="erroBox" class="erro-box"></div>
 
-      <div id="erroBox" class="erro-box" role="alert"></div>
-
-      <section id="resultado" class="resultado" aria-live="polite">
-
-        <div class="rota-info" id="rotaInfo"></div>
-        <div class="valor-destaque" id="valorFinal"></div>
-
+      <div id="resultado" class="resultado">
+        <div class="rota-info" id="rotaInfo">Percurso operacional: -- km</div>
+        <div class="valor-destaque" id="valorFinal">R$ 0,00</div>
+        
         <div class="aviso">
-          <strong>ATENÇÃO:</strong>
-          o motorista <strong>NÃO CARREGA PESO</strong>.
-          O serviço é exclusivamente de transporte no veículo.
-          Sem contratar ajudante, o cliente é responsável por carregar
-          e descarregar a mercadoria.
-          Cada ajudante contratado custa R$ 100,00.
+          <strong>Importante:</strong> O motorista <strong>não carrega peso</strong>, faz exclusivamente o transporte no veículo. Se não contratar ajudante acima (R$ 100,00 cada), o cliente é responsável por embarcar e desembarcar a carga. Pagamento antecipado via Pix ou Cartão.
         </div>
 
         <label>Chave Pix CNPJ para reserva:</label>
-
         <div class="pix-box">
           <span class="pix-text" id="pixExibido"></span>
-          <button id="btnCopy" class="btn-copy" type="button">
-            Copiar chave
-          </button>
+          <button id="btnCopy" class="btn-copy" onclick="copiarPix()">Copiar Chave</button>
         </div>
 
-        <button id="btnWhats" class="btn btn-whats" type="button">
-          ENVIAR PEDIDO NO WHATSAPP
-        </button>
+        <button class="btn btn-whats" onclick="enviarWhatsApp()">ENVIAR PEDIDO NO WHATSAPP</button>
+      </div>
+    </div>
 
-      </section>
-    </section>
-
-    <footer class="footer">
-      Thiago Faz Frete • Rio de Janeiro - RJ
-    </footer>
-
-  </main>
+    <div class="footer">TRC Fretes • Rio de Janeiro - RJ</div>
+  </div>
 
   <script>
-    "use strict";
-
-    const CONFIG = Object.freeze({
+    const CONFIG = {
       whatsapp: "5521994460203",
       chavePix: "37453675000104",
-      enderecoBase: "Rua Mário Ferreira, 131, Engenho da Rainha, Rio de Janeiro, RJ, Brasil",
+      enderecoBase: "Rua Mário Ferreira, 131, Engenho da Rainha",
+      // Coordenadas exatas da base (Engenho da Rainha) como garantia caso o geocoder falhe
+      coordBaseFallback: { lat: -22.8617, lon: -43.2974 },
       precoCombustivel: 6.59,
       consumoKmPorLitro: 6,
       fatorPadrao: 3,
       valorPorAjudante: 100,
-      valorMinimoFrete: 80,
-      nominatimIntervaloMs: 1100
-    });
+      valorMinimoFrete: 80
+    };
 
-    const $ = (id) => document.getElementById(id);
-
-    $("pixExibido").textContent = CONFIG.chavePix;
-
+    document.getElementById("pixExibido").textContent = CONFIG.chavePix;
     let ultimoCalculo = null;
-    let ultimaConsultaNominatim = 0;
     let coordBaseCache = null;
 
-    const moeda = (valor) => valor.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL"
-    });
-
     async function buscarCoordenadas(endereco) {
-      const espera = Math.max(
-        0,
-        CONFIG.nominatimIntervaloMs -
-        (Date.now() - ultimaConsultaNominatim)
-      );
-
-      if (espera) {
-        await new Promise(resolve => setTimeout(resolve, espera));
-      }
-
-      const consulta = encodeURIComponent(
-        `${endereco}, Rio de Janeiro, RJ, Brasil`
-      );
-
-      const url =
-        `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&q=${consulta}`;
-
-      const resposta = await fetch(url, {
-        headers: { "Accept-Language": "pt-BR" },
-        cache: "no-store"
+      const consulta = encodeURIComponent(`${endereco}, Rio de Janeiro, RJ, Brasil`);
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${consulta}`;
+      const resp = await fetch(url, {
+        headers: { "Accept-Language": "pt-BR" }
       });
-
-      ultimaConsultaNominatim = Date.now();
-
-      if (!resposta.ok) {
-        throw new Error(
-          "O serviço de busca de endereços está indisponível. Tente novamente."
-        );
-      }
-
-      const dados = await resposta.json();
-
-      if (!Array.isArray(dados) || dados.length === 0) {
-        return null;
-      }
-
-      const lat = Number(dados[0].lat);
-      const lon = Number(dados[0].lon);
-
-      if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
-        return null;
-      }
-
-      return { lat, lon };
+      const dados = await resp.json();
+      if (!dados || dados.length === 0) return null;
+      return {
+        lat: parseFloat(dados[0].lat),
+        lon: parseFloat(dados[0].lon)
+      };
     }
 
     async function obterCoordBase() {
-      if (!coordBaseCache) {
-        coordBaseCache = await buscarCoordenadas(CONFIG.enderecoBase);
-
-        if (!coordBaseCache) {
-          throw new Error(
-            "Não foi possível localizar a base. O orçamento foi interrompido para evitar uma distância incorreta."
-          );
-        }
-      }
-
+      if (coordBaseCache) return coordBaseCache;
+      const buscada = await buscarCoordenadas(CONFIG.enderecoBase);
+      coordBaseCache = buscada || CONFIG.coordBaseFallback;
       return coordBaseCache;
     }
 
-    async function calcularCircuitoCompleto(base, retirada, entrega) {
-      const pontos = [
-        `${base.lon},${base.lat}`,
-        `${retirada.lon},${retirada.lat}`,
-        `${entrega.lon},${entrega.lat}`,
-        `${base.lon},${base.lat}`
-      ].join(";");
-
-      const url =
-        `https://router.project-osrm.org/route/v1/driving/${pontos}?overview=false&steps=false`;
-
-      const resposta = await fetch(url, { cache: "no-store" });
-
-      if (!resposta.ok) {
-        throw new Error(
-          "O serviço de rotas está indisponível. Tente novamente."
-        );
-      }
-
-      const dados = await resposta.json();
-
-      if (dados.code !== "Ok" || !dados.routes?.length) {
-        throw new Error(
-          "Não foi possível traçar o circuito completo entre a base, retirada, entrega e retorno."
-        );
-      }
-
-      return dados.routes[0].distance / 1000;
+    // Calcula o trajeto completo: Base -> Retirada -> Entrega -> Base
+    async function calcularCircuitoCompleto(coordBase, coordOrigem, coordDestino) {
+      const pontos = `${coordBase.lon},${coordBase.lat};${coordOrigem.lon},${coordOrigem.lat};${coordDestino.lon},${coordDestino.lat};${coordBase.lon},${coordBase.lat}`;
+      const url = `https://router.project-osrm.org/route/v1/driving/${pontos}?overview=false`;
+      const resp = await fetch(url);
+      const dados = await resp.json();
+      if (dados.code !== "Ok" || !dados.routes || dados.routes.length === 0) return null;
+      return dados.routes[0].distance / 1000; // distância total do circuito em km
     }
 
     async function calcularFrete() {
-      const nome = $("nome").value.trim();
-      const origem = $("origem").value.trim();
-      const destino = $("destino").value.trim();
-      const qtdAjudantes = Number.parseInt(
-        $("ajudantes").value,
-        10
-      );
-      const descricao = $("descricao").value.trim();
-      const btn = $("btnCalcular");
+      const nome = document.getElementById("nome").value.trim();
+      const origem = document.getElementById("origem").value.trim();
+      const destino = document.getElementById("destino").value.trim();
+      const qtdAjudantes = parseInt(document.getElementById("ajudantes").value);
+      const descricao = document.getElementById("descricao").value.trim();
 
-      $("erroBox").style.display = "none";
-      $("resultado").style.display = "none";
-      ultimoCalculo = null;
+      const btn = document.getElementById("btnCalcular");
+      const erroBox = document.getElementById("erroBox");
+      const resBox = document.getElementById("resultado");
+
+      erroBox.style.display = "none";
+      resBox.style.display = "none";
 
       if (!nome || !origem || !destino) {
-        $("erroBox").textContent =
-          "Preencha seu nome, o endereço de retirada e o endereço de entrega.";
-
-        $("erroBox").style.display = "block";
+        erroBox.textContent = "Por favor, preencha seu nome, o local de retirada e o local de entrega.";
+        erroBox.style.display = "block";
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = "CALCULANDO CIRCUITO COMPLETO...";
+      btn.textContent = "CALCULANDO ROTA...";
 
       try {
-        const base = await obterCoordBase();
+        const coordBase = await obterCoordBase();
 
-        const coordRetirada = await buscarCoordenadas(origem);
-
-        if (!coordRetirada) {
-          throw new Error(
-            "Endereço de retirada não encontrado. Confira rua, número e bairro."
-          );
+        const coordOrigem = await buscarCoordenadas(origem);
+        if (!coordOrigem) {
+          throw new Error("Não encontramos o endereço de retirada. Tente colocar o nome do bairro (ex: Engenho da Rainha).");
         }
 
-        const coordEntrega = await buscarCoordenadas(destino);
-
-        if (!coordEntrega) {
-          throw new Error(
-            "Endereço de entrega não encontrado. Confira rua, número e bairro."
-          );
+        const coordDestino = await buscarCoordenadas(destino);
+        if (!coordDestino) {
+          throw new Error("Não encontramos o endereço de entrega. Tente colocar o nome do bairro (ex: Engenho Novo).");
         }
 
-        const kmTotal = await calcularCircuitoCompleto(
-          base,
-          coordRetirada,
-          coordEntrega
-        );
+        const kmTotalCircuito = await calcularCircuitoCompleto(coordBase, coordOrigem, coordDestino);
+        if (!kmTotalCircuito) {
+          throw new Error("Não foi possível traçar a rota entre esses pontos.");
+        }
 
-        const valorCalculado =
-          (kmTotal / CONFIG.consumoKmPorLitro) *
-          CONFIG.precoCombustivel *
-          CONFIG.fatorPadrao;
+        const kmArredondado = Math.max(1, Math.round(kmTotalCircuito * 10) / 10);
 
-        const valorVeiculo = Math.max(
-          valorCalculado,
-          CONFIG.valorMinimoFrete
-        );
-
-        const adicionalAjudantes =
-          qtdAjudantes * CONFIG.valorPorAjudante;
-
-        const total =
-          Math.ceil(
-            (valorVeiculo + adicionalAjudantes) * 100
-          ) / 100;
+        // Fórmula sobre o circuito total (Base -> Retirada -> Entrega -> Base)
+        const custoBase = (kmArredondado / CONFIG.consumoKmPorLitro) * CONFIG.precoCombustivel * CONFIG.fatorPadrao;
+        const freteVeiculo = Math.max(custoBase, CONFIG.valorMinimoFrete);
+        const custoAjudantes = qtdAjudantes * CONFIG.valorPorAjudante;
+        const total = Math.ceil(freteVeiculo + custoAjudantes);
 
         ultimoCalculo = {
           nome,
           origem,
           destino,
-          kmTotal,
+          dist: kmArredondado,
           qtdAjudantes,
           descricao,
-          valorVeiculo,
-          adicionalAjudantes,
           total
         };
 
-        $("rotaInfo").textContent =
-          `Circuito: Base → Retirada → Entrega → Base | Distância total: ${kmTotal.toFixed(1).replace(".", ",")} km`;
-
-        $("valorFinal").textContent = moeda(total);
-        $("resultado").style.display = "block";
-
-      } catch (erro) {
-        $("erroBox").textContent =
-          erro.message ||
-          "Erro ao calcular a rota. Confira os endereços e tente novamente.";
-
-        $("erroBox").style.display = "block";
-
+        document.getElementById("rotaInfo").textContent = `Deslocamento total calculado: ~${kmArredondado} km`;
+        document.getElementById("valorFinal").textContent = total.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL"
+        });
+        resBox.style.display = "block";
+      } catch (err) {
+        erroBox.textContent = err.message || "Erro ao calcular rota. Verifique os endereços e tente novamente.";
+        erroBox.style.display = "block";
       } finally {
         btn.disabled = false;
         btn.textContent = "CALCULAR VALOR DO FRETE";
       }
     }
 
-    async function copiarPix() {
-      try {
-        await navigator.clipboard.writeText(CONFIG.chavePix);
-        $("btnCopy").textContent = "Copiado!";
-      } catch {
-        $("btnCopy").textContent = "Copie manualmente";
-      }
-
-      setTimeout(() => {
-        $("btnCopy").textContent = "Copiar chave";
-      }, 2500);
+    function copiarPix() {
+      navigator.clipboard.writeText(CONFIG.chavePix);
+      const btnCopy = document.getElementById("btnCopy");
+      btnCopy.textContent = "Copiado!";
+      setTimeout(() => { btnCopy.textContent = "Copiar Chave"; }, 2500);
     }
 
     function enviarWhatsApp() {
       if (!ultimoCalculo) return;
+      const { nome, origem, destino, dist, qtdAjudantes, descricao, total } = ultimoCalculo;
+      const textoAjudante = qtdAjudantes === 0
+        ? "Sem ajudante (cliente embarca e desembarca a carga)"
+        : `${qtdAjudantes} ajudante(s) (+ R$ ${qtdAjudantes * 100},00)`;
 
-      const c = ultimoCalculo;
+      const msg = `*SOLICITAÇÃO DE FRETE - TRC*\n\n` +
+        `*Cliente:* ${nome}\n` +
+        `*Retirada:* ${origem}\n` +
+        `*Entrega:* ${destino}\n` +
+        `*Percurso Total (ida/volta base):* ~${dist} km\n` +
+        `*Ajudantes:* ${textoAjudante}\n` +
+        `*Carga:* ${descricao || "Não informada"}\n\n` +
+        `*Valor Total:* R$ ${total},00\n` +
+        `_Ciente: motorista apenas transporta (não carrega peso) e pagamento antecipado via Pix/Cartão._`;
 
-      const textoAjudantes = c.qtdAjudantes === 0
-        ? "Nenhum — cliente fará o carregamento e descarregamento"
-        : `${c.qtdAjudantes} (${moeda(c.adicionalAjudantes)})`;
-
-      const mensagem = [
-        "*SOLICITAÇÃO DE FRETE — THIAGO FAZ FRETE*",
-        "",
-        `*Cliente:* ${c.nome}`,
-        `*Base:* ${CONFIG.enderecoBase}`,
-        `*Retirada:* ${c.origem}`,
-        `*Entrega:* ${c.destino}`,
-        "*Percurso:* Base → Retirada → Entrega → Base",
-        `*Distância total OSRM:* ${c.kmTotal.toFixed(1).replace(".", ",")} km`,
-        `*Valor do transporte:* ${moeda(c.valorVeiculo)}`,
-        `*Ajudantes:* ${textoAjudantes}`,
-        `*Descrição da carga:* ${c.descricao || "Não informada"}`,
-        `*TOTAL:* ${moeda(c.total)}`,
-        "",
-        "*IMPORTANTE: O MOTORISTA NÃO CARREGA PESO.*",
-        "Sem ajudante contratado, o cliente é responsável por carregar e descarregar a carga.",
-        `*Chave Pix CNPJ:* ${CONFIG.chavePix}`,
-        "Pagamento antecipado via Pix ou Cartão."
-      ].join("\n");
-
-      const url =
-        `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensagem)}`;
-
-      window.open(url, "_blank", "noopener,noreferrer");
+      window.open(`https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    $("btnCalcular").addEventListener("click", calcularFrete);
-    $("btnCopy").addEventListener("click", copiarPix);
-    $("btnWhats").addEventListener("click", enviarWhatsApp);
-
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", async () => {
-        try {
-          const swUrl = new URL(
-            "./sw.js?v=20261216-1",
-            window.location.href
-          );
-
-          const registration =
-            await navigator.serviceWorker.register(swUrl.href, {
-              scope: "./",
-              updateViaCache: "none"
-            });
-
-          await registration.update();
-
-        } catch (erro) {
-          console.error(
-            "Falha ao atualizar o Service Worker:",
-            erro
-          );
-        }
-      });
+      navigator.serviceWorker.register("./sw.js");
     }
   </script>
 </body>

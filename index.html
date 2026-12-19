@@ -293,21 +293,21 @@
         : `${dados.qtdAjudantes} ajudante(s) (+ R$ ${(dados.qtdAjudantes * CONFIG.valorPorAjudante).toFixed(2).replace(".", ",")})`;
 
       let msg = tipo === "avaliacao"
-        ? "*SOLICITAÇÃO DE AVALIAÇÃO DE FRETE - TRC*\\n\\n"
-        : "*SOLICITAÇÃO DE FRETE - TRC*\\n\\n";
+        ? "*SOLICITAÇÃO DE AVALIAÇÃO DE FRETE - TRC*\n\n"
+        : "*SOLICITAÇÃO DE FRETE - TRC*\n\n";
 
-      msg += `*Cliente:* ${dados.nome}\\n`;
-      msg += `*Retirada:* ${dados.origem}\\n`;
-      msg += `*Entrega:* ${dados.destino}\\n`;
-      msg += `*Quantidade de itens:* ${dados.quantidade}\\n`;
-      msg += `*Ajudantes:* ${textoAjudante}\\n`;
-      msg += `*Carga:* ${dados.descricao || "Não informada"}\\n`;
+      msg += `*Cliente:* ${dados.nome}\n`;
+      msg += `*Retirada:* ${dados.origem}\n`;
+      msg += `*Entrega:* ${dados.destino}\n`;
+      msg += `*Quantidade de itens:* ${dados.quantidade}\n`;
+      msg += `*Ajudantes:* ${textoAjudante}\n`;
+      msg += `*Carga:* ${dados.descricao || "Não informada"}\n`;
 
       if (tipo === "pedido") {
-        msg += `*Percurso Total (ida/volta base):* ~${dados.dist} km\\n`;
-        msg += `*Valor Total:* ${dados.total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}\\n`;
+        msg += `*Percurso Total (ida/volta base):* ~${dados.dist} km\n`;
+        msg += `*Valor Total:* ${dados.total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}\n`;
       } else {
-        msg += "\\n*Solicito avaliação do transporte e do valor.*\\n";
+        msg += "\n*Solicito avaliação do transporte e do valor.*\n";
       }
 
       msg += "_Ciente: motorista apenas transporta (não carrega peso) e pagamento antecipado via Pix/Cartão._";
